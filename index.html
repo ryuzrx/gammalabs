@@ -30,17 +30,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (hover:hover){body.cur,body.cur a,body.cur button{cursor:none}}
 
 /* ---------- loader ---------- */
-.loader{position:fixed;inset:0;z-index:100;background:#060607;display:grid;place-items:center;overflow:hidden;transition:transform 1.1s var(--ease2) .55s}
-.loader.out{transform:translateY(-100%);pointer-events:none}
-.lword{position:relative;display:flex;font:600 clamp(90px,22vw,340px)/.9 "Clash Display",sans-serif;letter-spacing:-.04em;overflow:hidden;padding-bottom:.06em}
-.lword span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease)}
-.loader.in .lword span{transform:none}
-.loader.out .lword span{transform:translateY(-110%);transition:transform .7s var(--ease2)}
-.lline{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--ion);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--ease2) .5s}
-.loader.in .lline{transform:scaleX(1)}
-.loader.out .lline{transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease2)}
 .skywrap{position:absolute;inset:0;z-index:-2;transition:transform 2.2s var(--ease),opacity 1.6s var(--ease)}
-body.intro .skywrap{transform:scale(1.4);opacity:0}
+body.intro{overflow:hidden}
+body.intro #home>*:not(.hero),body.intro footer{opacity:0}
+#home>*,footer{transition:opacity 1.2s var(--ease)}
+body.intro .nav,body.intro .hero .in,body.intro .scrollhint{opacity:0;transform:translateY(16px)}
+.hero .in,.scrollhint{transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+body.intro .nav{transform:translateX(-50%) translateY(-16px)}
+.intro-skip{position:fixed;inset:0;z-index:5;background:transparent;display:none}body.intro .intro-skip{display:block}
 
 /* ---------- cursor ---------- */
 .cdot,.cring{position:fixed;left:0;top:0;z-index:90;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
@@ -288,9 +285,9 @@ footer{border-top:1px solid var(--line);margin-top:160px;padding:56px 0 40px}
 </style>
 </head>
 <body class="intro">
+<div class="intro-skip" id="introSkip" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gm" viewBox="0 0 24 24"><path d="M4.5 4.5C8.5 4.5 10 8 12 13.5C14 8 15.5 4.5 19.5 4.5M12 13.5C10.2 17.4 10.2 20 12 20C13.8 20 13.8 17.4 12 13.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
-<div class="loader" id="loader"><div class="lword" id="lword">Gamma<i class="lline"></i></div></div>
 <div class="curtain" id="curtain"><div class="t"><svg><use href="#gm"/></svg><span id="ctitle">Home</span></div></div>
 <div class="cdot" id="cdot"></div><div class="cring" id="cring"></div>
 
@@ -646,14 +643,18 @@ function liveFrame(L, t){
   const {c, g, base} = L, w = c.width, h2 = c.height; if (!w || !base) return;
   const [A, F, T, B] = L.silk;
   const ox = (base.width - w) / 2 + Math.cos(t * .11) * w * .03, oy = (base.height - h2) / 2 + Math.sin(t * .09) * h2 * .03;
-  g.globalCompositeOperation = 'source-over'; g.drawImage(base, -ox, -oy);
+  const isHero = c === hero, D = isHero ? INTRO.draw : 1, S = isHero ? INTRO.spread : 1, V = isHero ? INTRO.reveal : 1;
+  g.globalCompositeOperation = 'source-over';
+  if (V < 1){ g.fillStyle = '#060607'; g.fillRect(0, 0, w, h2); g.globalAlpha = V; }
+  g.drawImage(base, -ox, -oy); g.globalAlpha = 1;
   g.globalCompositeOperation = 'lighter'; g.lineWidth = 1;
   const n = 90, amp = h2 * A, b0 = h2 * B, tilt = h2 * T, step = Math.max(6, w / 90);
   for (let i = 0; i < n; i++){
-    const k = i / n;
-    g.strokeStyle = `rgba(255,255,255,${(.02 + .07 * Math.sin(k * Math.PI)) * (L.speed > 1 ? 1.3 : 1)})`;
+    const k = .5 + (i / n - .5) * S;
+    g.strokeStyle = `rgba(255,255,255,${(.02 + .07 * Math.sin((i / n) * Math.PI)) * (L.speed > 1 ? 1.3 : 1) * (S < 1 ? 1.4 - .4 * S : 1)})`;
     g.beginPath();
-    for (let x = -step; x <= w + step; x += step){
+    const xEnd = (w + step * 2) * D - step;
+    for (let x = -step; x <= xEnd; x += step){
       const u = x / w;
       const y = b0 + tilt * (u - .5) + Math.sin(u * F * 6.28 + k * 2.4 + t * .35) * amp * (.4 + k) + Math.sin(u * 3.1 + k * 6 + t * .5) * amp * .25;
       x < 0 ? g.moveTo(x, y) : g.lineTo(x, y);
@@ -668,6 +669,7 @@ lives.forEach(L => {
   card.addEventListener('pointerleave', () => L.target = 1);
   card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(); card.style.setProperty('--px', (e.clientX - r.left) + 'px'); card.style.setProperty('--py', (e.clientY - r.top) + 'px'); });
 });
+const INTRO = {draw: 1, spread: 1, reveal: 1};
 let lastTs = 0;
 function loopHero(ts){
   const dt = Math.min(.05, (ts - lastTs) / 1000 || 0); lastTs = ts;
@@ -757,13 +759,20 @@ addEventListener('resize', movePill);
   route = location.hash.slice(1); if (!route || !$('#' + route)) route = 'home';
   $$('.page').forEach(p => p.classList.toggle('on', p.id === route));
   paintAll(); fitHero(); movePill();
-  const lw = $('#lword'), line = lw.querySelector('.lline');
-  lw.innerHTML = [...'Gamma'].map((ch, i) => `<span style="transition-delay:${i * 70}ms">${ch}</span>`).join(''); lw.appendChild(line);
-  requestAnimationFrame(() => requestAnimationFrame(() => $('#loader').classList.add('in')));
-  await sleep(still ? 0 : 1800);
-  $$('#lword span').forEach((s, i) => s.style.transitionDelay = i * 40 + 'ms'); $('#loader').classList.add('out'); show(route);
-  requestAnimationFrame(() => document.body.classList.remove('intro'));
-  setTimeout(() => $('#loader').remove(), 1600);
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const tween = (key, from, to, ms) => new Promise(res => { const t0 = performance.now();
+    (function f(t){ const k = Math.min(1, (t - t0) / ms); INTRO[key] = from + (to - from) * ease(k); k < 1 ? requestAnimationFrame(f) : res(); })(t0); });
+  let skipped = false;
+  const finish = () => { if (skipped) return; skipped = true; INTRO.draw = INTRO.spread = INTRO.reveal = 1; document.body.classList.remove('intro'); show(route); };
+  $('#introSkip').addEventListener('click', finish);
+  if (still || route !== 'home') return finish();
+  INTRO.draw = 0; INTRO.spread = 0; INTRO.reveal = 0;
+  await sleep(250);
+  await tween('draw', 0, 1, 1100);                       // one line of light crosses the screen
+  if (skipped) return;
+  tween('reveal', 0, 1, 1800);                           // colour floods in behind it
+  await tween('spread', 0, 1, 1600);                     // the line fans out into silk
+  finish();
 })();
 
 // ---------- cursor + magnetic buttons + tilt ----------
