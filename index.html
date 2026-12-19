@@ -267,6 +267,60 @@ footer{border-top:1px solid var(--line);margin-top:160px;padding:56px 0 40px}
 .fbig{font:500 clamp(64px,15.5vw,236px)/1 "Clash Display",sans-serif;letter-spacing:-.04em;margin-top:70px;padding-bottom:.04em;white-space:nowrap;user-select:none;background:linear-gradient(180deg,#2a2a2e,#0f0f11 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fbot{display:flex;justify-content:space-between;margin-top:30px;font-size:13px;color:var(--dim)}
 
+
+/* ---------- MODEL DETAIL PAGES ---------- */
+.dhero{position:relative;height:88vh;min-height:620px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
+.dhero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.dhero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#09090a80,transparent 35%,transparent 55%,var(--bg))}
+.dhero .wrap{width:100%;padding-bottom:70px}
+.crumb{display:flex;gap:10px;align-items:center;font-size:14px;color:#ffffffb0;margin-bottom:22px}
+.crumb a:hover{color:var(--text)}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#0000004d;backdrop-filter:blur(10px);font-size:13px}
+.status i{width:7px;height:7px;border-radius:50%;background:#7ee2b8}
+.status.t i{background:var(--ion);animation:blink 1.4s infinite}
+.dhero h1{font-size:clamp(60px,10vw,168px);line-height:.88;letter-spacing:-.04em}
+.dhero .tag{font-size:clamp(18px,1.6vw,22px);color:#e4e4e8;max-width:620px;margin:26px 0 34px}
+.dhero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.kstats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:26px;overflow:hidden;margin-top:30px}
+.kstats div{background:var(--panel);padding:34px 30px}
+.kstats b{display:block;font:500 clamp(34px,3.4vw,52px)/1 "Clash Display",sans-serif;letter-spacing:-.03em;margin-bottom:12px}
+.kstats span{display:block;font-size:15px;color:var(--text);margin-bottom:4px}
+.kstats small{color:var(--mute);font-size:14px}
+.bench{display:grid;gap:26px}
+.brow{display:grid;grid-template-columns:240px 1fr 80px;gap:28px;align-items:center}
+.brow .nm b{display:block;font-weight:500;font-size:17px}
+.brow .nm small{color:var(--mute);font-size:14px}
+.brow .tr{height:10px;border-radius:10px;background:#ffffff0d;overflow:hidden}
+.brow .tr i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#3b4bd1,var(--ion),#fff);transition:width 1.6s var(--ease)}
+.bench.go .brow .tr i{width:var(--w)}
+.bench.go .brow:nth-child(2) i{transition-delay:.08s}.bench.go .brow:nth-child(3) i{transition-delay:.16s}.bench.go .brow:nth-child(4) i{transition-delay:.24s}.bench.go .brow:nth-child(5) i{transition-delay:.32s}.bench.go .brow:nth-child(6) i{transition-delay:.4s}
+.brow .v{font:500 24px "Clash Display",sans-serif;text-align:right}
+.note{color:var(--dim);font-size:14px;margin-top:22px}
+.ledger{border-top:1px solid var(--line)}
+.ledger div{display:grid;grid-template-columns:260px 1fr;gap:30px;padding:24px 0;border-bottom:1px solid var(--line)}
+.ledger dt{color:var(--mute)}
+.ledger dd{margin:0;font-size:17px}
+.ctabs{display:inline-flex;gap:4px;padding:5px;border:1px solid var(--line2);border-radius:999px;margin-bottom:16px}
+.ctabs button{padding:9px 18px;border-radius:999px;font-size:14px;color:var(--mute);transition:background .3s,color .3s}
+.ctabs button.on{background:var(--text);color:#0b0b0c}
+.cpanel{display:none}
+.cpanel.on{display:block;animation:fadeUp .5s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+.blocks{display:grid;grid-template-columns:repeat(24,1fr);gap:6px;margin:10px 0 18px}
+.blocks i{height:120px;border-radius:8px;background:#ffffff12;transform:scaleY(.2);transform-origin:bottom;opacity:0;transition:transform .8s var(--ease),opacity .6s}
+.blocks i.a{background:linear-gradient(180deg,#fff,var(--ion))}
+.blocks i.d{background:linear-gradient(180deg,#5b6bd6,#1d2a7a)}
+.blocks.go i{transform:none;opacity:1}
+.legend{display:flex;gap:26px;font-size:14px;color:var(--mute)}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:linear-gradient(180deg,#5b6bd6,#1d2a7a)}
+.legend span.a:before{background:linear-gradient(180deg,#fff,var(--ion))}
+.nextm{display:block;margin-top:140px;border-radius:32px;overflow:hidden;position:relative;height:340px;isolation:isolate}
+.nextm canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;transition:transform 1.2s var(--ease)}
+.nextm:hover canvas{transform:scale(1.06)}
+.nextm .in{position:absolute;left:40px;bottom:36px}
+.nextm .in span{color:#ffffffb0;font-size:15px}
+.nextm h2{font-size:clamp(44px,6vw,92px);line-height:.95;margin-top:8px}
+@media (max-width:960px){.kstats{grid-template-columns:1fr 1fr}.brow{grid-template-columns:1fr 60px}.brow .tr{grid-column:1/-1;order:3}.ledger div{grid-template-columns:1fr;gap:6px}.blocks i{height:70px}.blocks{gap:3px}}
 @media (max-width:960px){
   .tabs{display:none}
   .news,.mview,.devgrid,.founders,.values{grid-template-columns:1fr}
@@ -345,8 +399,8 @@ footer{border-top:1px solid var(--line);margin-top:160px;padding:56px 0 40px}
   <section class="wrap blk">
     <div class="sh"><h2 class="split">Latest</h2><a href="#research" data-go="research">View all →</a></div>
     <div class="news">
-      <a class="post rv tilt" href="#models" data-go="models"><div class="art"><canvas class="gen" data-seed="11" data-pal="ion" data-motif="silk"></canvas></div><div class="meta">Release · Pulse A2B v1.0</div><h3>Introducing Gamma Pulse A2B</h3></a>
-      <a class="post rv tilt" href="#models" data-go="models"><div class="art"><canvas class="gen" data-seed="23" data-pal="pearl" data-motif="silk"></canvas></div><div class="meta">Model · Inert 8B v0.9-rc</div><h3>Gamma Inert 8B enters training</h3></a>
+      <a class="post rv tilt" href="#pulse" data-go="pulse"><div class="art"><canvas class="gen" data-seed="11" data-pal="ion" data-motif="silk"></canvas></div><div class="meta">Release · Pulse A2B v1.0</div><h3>Introducing Gamma Pulse A2B</h3></a>
+      <a class="post rv tilt" href="#inert" data-go="inert"><div class="art"><canvas class="gen" data-seed="23" data-pal="pearl" data-motif="silk"></canvas></div><div class="meta">Model · Inert 8B v0.9-rc</div><h3>Gamma Inert 8B enters training</h3></a>
       <a class="post rv tilt" href="#research" data-go="research"><div class="art"><canvas class="gen" data-seed="5" data-pal="dusk" data-motif="silk"></canvas></div><div class="meta">Research · Gamma Minds</div><h3>Zero-prompt identity in Ollama and llama.cpp</h3></a>
     </div>
   </section>
@@ -380,7 +434,7 @@ footer{border-top:1px solid var(--line);margin-top:160px;padding:56px 0 40px}
         </div>
         <div class="bars" id="bars"></div>
         <div class="acts">
-          <a class="btn w mag" id="mlink" href="#developers" data-go="developers">Run it <span class="ar">→</span></a>
+          <a class="btn w mag" id="mlink" href="#pulse" data-go="pulse">View details <span class="ar">→</span></a>
           <a class="btn o mag" id="mcard" href="https://huggingface.co/GammaLabs" target="_blank" rel="noopener">Hugging Face ↗</a>
         </div>
       </div>
@@ -476,13 +530,119 @@ footer{border-top:1px solid var(--line);margin-top:160px;padding:56px 0 40px}
     </section>
   </div>
 </div>
+
+<!-- ================= PULSE A2B ================= -->
+<div class="page" id="pulse" data-title="Pulse A2B">
+  <div class="dhero">
+    <canvas class="live" data-seed="42" data-pal="frost" data-silk="0.18,1.5,-0.2,0.42"></canvas>
+    <div class="wrap">
+      <div class="crumb"><a href="#models" data-go="models">Models</a><span>/</span><span class="status"><i></i>Released · v1.0</span></div>
+      <h1 class="split">Gamma Pulse A2B</h1>
+      <p class="tag rv">Active-2B multimodal reasoning that runs offline in about 3.4 GB.</p>
+      <div class="acts rv"><a class="btn w mag" href="#pulse-run">Run it locally <span class="ar">→</span></a><a class="btn o mag" href="https://huggingface.co/GammaLabs" target="_blank" rel="noopener">Hugging Face ↗</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="kstats rv">
+      <div><b>2.3B / 5.1B</b><span>Active / total parameters</span><small>Per-layer embeddings</small></div>
+      <div><b>128K</b><span>Context window</span><small>Full documents and code sessions</small></div>
+      <div><b>~3.4 GB</b><span>GGUF Q4_K_M</span><small>One compact file</small></div>
+      <div><b>3</b><span>Modalities</span><small>Text, image and audio</small></div>
+    </div>
+    <section class="blk">
+      <div class="sh"><h2 class="split">Benchmarks</h2></div>
+      <div class="bench rv">
+        <div class="brow"><div class="nm"><b>MMLU</b><small>General knowledge</small></div><div class="tr"><i style="--w:60%"></i></div><div class="v">60.0</div></div>
+        <div class="brow"><div class="nm"><b>MMMU Pro</b><small>Vision and diagrams</small></div><div class="tr"><i style="--w:44.2%"></i></div><div class="v">44.2</div></div>
+        <div class="brow"><div class="nm"><b>LiveCodeBench v6</b><small>Code</small></div><div class="tr"><i style="--w:44%"></i></div><div class="v">44.0</div></div>
+        <div class="brow"><div class="nm"><b>GPQA Diamond</b><small>Graduate science</small></div><div class="tr"><i style="--w:43.4%"></i></div><div class="v">43.4</div></div>
+        <div class="brow"><div class="nm"><b>AIME 2026</b><small>Competition maths</small></div><div class="tr"><i style="--w:37.5%"></i></div><div class="v">37.5</div></div>
+        <div class="brow"><div class="nm"><b>τ2-bench</b><small>Tool use and multi-turn</small></div><div class="tr"><i style="--w:29.4%"></i></div><div class="v">29.4</div></div>
+      </div>
+      <p class="note">Scores in %, with thought mode on.</p>
+    </section>
+    <section class="blk">
+      <div class="sh"><h2 class="split">Specifications</h2></div>
+      <dl class="ledger rv">
+        <div><dt>Model</dt><dd>GammaLabs/Gamma_Pulse_A2B</dd></div>
+        <div><dt>Built by</dt><dd>Gamma Minds, the research division of Gamma Labs</dd></div>
+        <div><dt>Architecture</dt><dd>Active-2B class with per-layer embeddings</dd></div>
+        <div><dt>Reasoning</dt><dd>Step-by-step thought channel, plus a fast direct-answer mode</dd></div>
+        <div><dt>Identity</dt><dd>Knows it's Gamma with no system prompt (QLoRA fine-tune)</dd></div>
+        <div><dt>Weights</dt><dd>GGUF Q4_K_M (~3.4 GB) · Apache 2.0</dd></div>
+      </dl>
+    </section>
+    <section class="blk" id="pulse-run">
+      <div class="sh"><h2 class="split">Run it</h2></div>
+      <div class="ctabs rv" data-group="pr"><button class="on" data-c="pr-o">Ollama</button><button data-c="pr-l">LM Studio</button><button data-c="pr-c">llama.cpp</button></div>
+      <div class="term rv"><div class="bar2"><i></i><i></i><i></i><span class="mono">~ zsh</span></div>
+        <pre class="cpanel on" id="pr-o"><span class="c">$</span> ollama run user/gammapulsea2b</pre>
+        <pre class="cpanel" id="pr-l"><span class="c"># In LM Studio, search for</span>
+GammaLabs/Gamma_Pulse_A2B
+<span class="c"># then pick the Q4_K_M build and load it</span></pre>
+        <pre class="cpanel" id="pr-c"><span class="c">$</span> llama-cli -hf GammaLabs/Gamma_Pulse_A2B</pre>
+      </div>
+    </section>
+    <a class="nextm rv" href="#inert" data-go="inert"><canvas class="gen" data-seed="9" data-pal="dusk" data-motif="silk"></canvas><div class="in"><span>Next model</span><h2>Gamma Inert 8B →</h2></div></a>
+  </div>
+</div>
+
+<!-- ================= INERT 8B ================= -->
+<div class="page" id="inert" data-title="Inert 8B">
+  <div class="dhero">
+    <canvas class="live" data-seed="9" data-pal="dusk" data-silk="0.15,2.0,0.2,0.5"></canvas>
+    <div class="wrap">
+      <div class="crumb"><a href="#models" data-go="models">Models</a><span>/</span><span class="status t"><i></i>In training · v0.9-rc</span></div>
+      <h1 class="split">Gamma Inert 8B</h1>
+      <p class="tag rv">A hybrid DeltaNet and attention model with a 262K-token context.</p>
+      <div class="acts rv"><a class="btn w mag" href="#inert-arch">See the architecture <span class="ar">→</span></a><a class="btn o mag" href="https://huggingface.co/GammaLabs" target="_blank" rel="noopener">Hugging Face ↗</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="kstats rv">
+      <div><b>8B</b><span>Parameter class</span><small>4,096 hidden · 32 layers</small></div>
+      <div><b>262K</b><span>Native context</span><small>Up to 1M with YaRN</small></div>
+      <div><b>~4.8 GB</b><span>IQ4_XS target</span><small>~5.5 GB as Q4_K_M</small></div>
+      <div><b>3 : 1</b><span>DeltaNet : attention</span><small>18 + 6 blocks</small></div>
+    </div>
+    <section class="blk" id="inert-arch">
+      <div class="sh"><h2 class="split">Architecture</h2></div>
+      <p style="color:var(--mute);max-width:620px;font-size:17px;margin-bottom:30px" class="rv">Three fast linear-attention blocks for every full attention block. Long context stays cheap, and the attention layers keep it precise.</p>
+      <div class="blocks" id="blocks"></div>
+      <div class="legend"><span>Gated DeltaNet · 18</span><span class="a">Gated attention · 6</span></div>
+    </section>
+    <section class="blk">
+      <div class="sh"><h2 class="split">Specifications</h2></div>
+      <dl class="ledger rv">
+        <div><dt>Model</dt><dd>GammaLabs/Gamma_Inert_8B</dd></div>
+        <div><dt>Built by</dt><dd>Gamma Minds, the research division of Gamma Labs</dd></div>
+        <div><dt>Topology</dt><dd>18 Gated DeltaNet + 6 Gated Attention blocks across 32 layers, 4,096 wide</dd></div>
+        <div><dt>Context</dt><dd>262,144 tokens native · 1M+ with YaRN</dd></div>
+        <div><dt>Training</dt><dd>QLoRA post-training for a thought-trace toggle and zero-prompt identity</dd></div>
+        <div><dt>Weights</dt><dd>IQ4_XS (~4.8 GB) · Q4_K_M (~5.5 GB) · Apache 2.0</dd></div>
+      </dl>
+    </section>
+    <section class="blk">
+      <div class="sh"><h2 class="split">Run it</h2></div>
+      <div class="ctabs rv" data-group="ir"><button class="on" data-c="ir-o">Ollama</button><button data-c="ir-l">LM Studio</button><button data-c="ir-c">llama.cpp</button></div>
+      <div class="term rv"><div class="bar2"><i></i><i></i><i></i><span class="mono">~ zsh</span></div>
+        <pre class="cpanel on" id="ir-o"><span class="c">$</span> ollama run user/gammainert8b</pre>
+        <pre class="cpanel" id="ir-l"><span class="c"># In LM Studio, search for</span>
+GammaLabs/Gamma_Inert_8B
+<span class="c"># then pick the Q4_K_M build and load it</span></pre>
+        <pre class="cpanel" id="ir-c"><span class="c">$</span> llama-cli -hf GammaLabs/Gamma_Inert_8B</pre>
+      </div>
+    </section>
+    <a class="nextm rv" href="#pulse" data-go="pulse"><canvas class="gen" data-seed="42" data-pal="frost" data-motif="silk"></canvas><div class="in"><span>Next model</span><h2>Gamma Pulse A2B →</h2></div></a>
+  </div>
+</div>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="fgrid">
       <a class="logo" href="#home" data-go="home"><svg class="mk"><use href="#gm"/></svg>Gamma Labs</a>
-      <div><h4>Models</h4><a href="#models" data-go="models">Gamma Pulse</a><a href="#models" data-go="models">Pulse A2B</a><a href="#models" data-go="models">Gamma Inert</a><a href="#models" data-go="models">Inert 8B</a></div>
+      <div><h4>Models</h4><a href="#models" data-go="models">Gamma Pulse</a><a href="#pulse" data-go="pulse">Pulse A2B</a><a href="#models" data-go="models">Gamma Inert</a><a href="#inert" data-go="inert">Inert 8B</a></div>
       <div><h4>Research</h4><a href="#research" data-go="research">Gamma Minds</a><a href="#research" data-go="research">Changelog</a></div>
       <div><h4>Developers</h4><a href="#developers" data-go="developers">Quickstart</a><a href="https://huggingface.co/GammaLabs" target="_blank" rel="noopener">Hugging Face</a></div>
     </div>
@@ -692,6 +852,23 @@ document.querySelectorAll('.panel2').forEach(p => {
   p.addEventListener('click', open);
 });
 
+
+// ---------- detail pages: code tabs, in-page anchors, architecture blocks ----------
+document.querySelectorAll('.ctabs').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
+  g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  const term = g.nextElementSibling; term.querySelectorAll('.cpanel').forEach(p => p.classList.toggle('on', p.id === b.dataset.c));
+}));
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]:not([data-go])'); if (!a) return;
+  const t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+  e.preventDefault(); scrollTo({top: t.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth'});
+});
+(() => {
+  const b = document.getElementById('blocks');
+  b.innerHTML = Array.from({length:24}, (_, i) => `<i class="${i % 4 === 3 ? 'a' : 'd'}" style="transition-delay:${i * 35}ms"></i>`).join('');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting){ b.classList.add('go'); o.disconnect(); } }), {threshold:.3}).observe(b);
+})();
+
 // ---------- split text into words ----------
 $$('.split').forEach(el => {
   el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => `<span class="w"><span style="transition-delay:${i * 45}ms">${w}</span></span>`).join(' ');
@@ -721,7 +898,7 @@ $('#mq').innerHTML = chunk + chunk;
 // ---------- nav pill + routing ----------
 const pill = $('#pill');
 function movePill(){
-  const a = $(`.tabs a[data-go="${route}"]`); if (!a) return;
+  const a = $(`.tabs a[data-go="${{pulse:'models',inert:'models'}[route] || route}"]`); if (!a) return;
   $$('.tabs a').forEach(x => x.classList.toggle('on', x === a));
   pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.offsetLeft}px)`;
 }
@@ -851,7 +1028,7 @@ function setModel(k, instant){
   sw.forEach(e => e.classList.add('hide'));
   setTimeout(() => {
     $('#mver').textContent = m.ver; $('#mname').textContent = m.name; $('#mdesc').textContent = m.desc;
-    $('#mbadge').textContent = m.badge; $('#mbig').textContent = m.big; 
+    $('#mlink').href = '#' + k; $('#mlink').dataset.go = k; $('#mbadge').textContent = m.badge; $('#mbig').textContent = m.big; 
     $('#bars').innerHTML = m.bars.map(b => `<div class="bar"><div class="top">${b[0]}<span>${b[1]}</span></div><div class="track"><i data-w="${b[2]}"></i></div></div>`).join('');
     sw.forEach(e => e.classList.remove('hide'));
     requestAnimationFrame(() => requestAnimationFrame(() => $$('#bars i').forEach(i => i.style.width = i.dataset.w + '%')));
